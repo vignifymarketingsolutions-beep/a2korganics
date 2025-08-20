@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Auth - a2k organics</title>
+
+  <!-- Tailwind CDN for styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #d4fc79, #96e6a1);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .auth-box {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 100%;
+      max-width: 380px;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+    .slide-in { transform: translateX(0); opacity: 1; }
+    .slide-out-left { transform: translateX(-100%); opacity: 0; }
+    .slide-out-right { transform: translateX(100%); opacity: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="bg-green-700 text-white px-6 py-4 shadow-md flex justify-between items-center">
+    <!-- Logo + Brand -->
+ <div class="flex items-center space-x-3">
+  <a href="index.html">
+    <img src="favicon-32x32.png" alt="logo" 
+         class="w-10 h-10 shadow-md">
+  </a>
+  <h1 class="text-xl md:text-2xl font-bold tracking-wide">
+    a2korganics
+  </h1>
+</div>
+
+
+<!-- Navigation -->
+    <nav class="flex items-center space-x-5 text-sm font-semibold">
+      <a href="index.html" class="hover:text-yellow-300 transition">Home</a>
+      <button id="logoutBtn" class="hidden px-3 py-1 bg-red-500 hover:bg-red-600 rounded-lg transition">
+        Logout
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Auth Container -->
+  <main class="flex flex-1 items-center justify-center p-4">
+    <div class="auth-box" id="formBox">
+      <h2 id="form-title" class="text-2xl font-bold text-green-700 mb-4">Login</h2>
+
+      <input type="email" id="email" placeholder="Email" required
+        class="w-full p-3 mb-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 outline-none"/>
+
+      <input type="password" id="password" placeholder="Password" required
+        class="w-full p-3 mb-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 outline-none"/>
+
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" style="display:none;"
+        class="w-full p-3 mb-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 outline-none"/>
+
+      <button id="authBtn"
+        class="w-full bg-green-700 text-white font-semibold py-3 rounded-lg hover:bg-green-800 transition">
+        Login
+      </button>
+
+      <span class="toggle-link text-green-700 underline cursor-pointer block mt-3" id="toggleForm">
+        Don't have an account? Signup
+      </span>
+
+      <p id="message" class="mt-3 text-sm"></p>
+    </div>
+  </main>
+
+  <!-- Firebase Auth Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js";
+    import { 
+      getAuth, createUserWithEmailAndPassword, 
+      signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.5.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDOW4WjDX-2RkMpBNUWtisWIvVPJW2-lmY",
+      authDomain: "herbals-ecommerce.firebaseapp.com",
+      projectId: "herbals-ecommerce",
+      storageBucket: "herbals-ecommerce.appspot.com",
+      messagingSenderId: "996196667069",
+      appId: "1:996196667069:web:b241695b6efe040d8871d4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const emailEl = document.getElementById("email");
+    const passwordEl = document.getElementById("password");
+    const confirmPasswordEl = document.getElementById("confirmPassword");
+    const messageEl = document.getElementById("message");
+    const formTitle = document.getElementById("form-title");
+    const authBtn = document.getElementById("authBtn");
+    const toggleForm = document.getElementById("toggleForm");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const formBox = document.getElementById("formBox");
+
+    let isLogin = true;
+
+    toggleForm.addEventListener("click", () => {
+      formBox.classList.remove("slide-in");
+      formBox.classList.add(isLogin ? "slide-out-left" : "slide-out-right");
+
+      setTimeout(() => {
+        isLogin = !isLogin;
+        if (isLogin) {
+          formTitle.textContent = "Login";
+          authBtn.textContent = "Login";
+          toggleForm.textContent = "Don't have an account? Signup";
+          confirmPasswordEl.style.display = "none";
+        } else {
+          formTitle.textContent = "Signup";
+          authBtn.textContent = "Signup";
+          toggleForm.textContent = "Already have an account? Login";
+          confirmPasswordEl.style.display = "block";
+        }
+        messageEl.textContent = "";
+        formBox.classList.remove("slide-out-left", "slide-out-right");
+        formBox.classList.add("slide-in");
+      }, 400);
+    });
+
+    authBtn.addEventListener("click", async () => {
+      try {
+        if (!emailEl.value || !passwordEl.value) {
+          messageEl.textContent = "⚠️ Please fill all fields.";
+          messageEl.style.color = "red"; return;
+        }
+        if (!isLogin && passwordEl.value !== confirmPasswordEl.value) {
+          messageEl.textContent = "⚠️ Passwords do not match.";
+          messageEl.style.color = "red"; return;
+        }
+        if (passwordEl.value.length < 6) {
+          messageEl.textContent = "⚠️ Password must be at least 6 characters.";
+          messageEl.style.color = "red"; return;
+        }
+
+        if (isLogin) {
+          await signInWithEmailAndPassword(auth, emailEl.value, passwordEl.value);
+          messageEl.textContent = "✅ Login successful!";
+          messageEl.style.color = "green";
+          setTimeout(() => window.location.href = "index.html", 1200);
+        } else {
+          await createUserWithEmailAndPassword(auth, emailEl.value, passwordEl.value);
+          messageEl.textContent = "✅ Signup successful! You can now login.";
+          messageEl.style.color = "green";
+        }
+      } catch (error) {
+        let msg = "";
+        if (error.code === "auth/email-already-in-use") msg = "⚠️ Email already registered.";
+        else if (error.code === "auth/wrong-password") msg = "⚠️ Incorrect password.";
+        else if (error.code === "auth/user-not-found") msg = "⚠️ No account found with this email.";
+        else if (error.code === "auth/invalid-email") msg = "⚠️ Invalid email format.";
+        else msg = "❌ " + error.message;
+        messageEl.textContent = msg;
+        messageEl.style.color = "red";
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.href = "auth.html";
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      logoutBtn.style.display = user ? "inline-block" : "none";
+    });
+  </script>
+</body>
+</html>

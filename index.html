@@ -1,0 +1,334 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>a2korganics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="android-chrome-192x192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="android-chrome-512x512.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+    .pulse {
+      animation: pulse 1.5s infinite;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    .animate-spin-slow {
+      animation: spin 12s linear infinite;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-xh6n5+8D+0ePhK8N6zYrR1m0H2qM0fSzIo/7LfdF3S/DPxU14R9MTD2ZyMwhWwLrX9ikRfH0L2W+5vXzk7xVg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+<body class="bg-green-50 text-gray-800">
+
+<!-- Header -->
+<header class="bg-green-700 text-white p-4 flex justify-between items-center">
+  <div class="flex items-center space-x-2">
+    <a href="index.html">
+      <img src="favicon-32x32.png" alt="logo" class="w-8 h-8 cursor-pointer">
+    </a>
+    <h1 class="text-2xl font-bold">a2korganics</h1>
+  </div>
+
+  <nav class="flex space-x-4">
+    <a href="shop.html" class="px-2 transition duration-300 ease-in-out hover:text-yellow-300 hover:-translate-y-1">Shop</a>
+    <a href="#about" class="px-2 transition duration-300 ease-in-out hover:text-yellow-300 hover:-translate-y-1">About</a>
+    <a href="#contact" class="px-2 transition duration-300 ease-in-out hover:text-yellow-300 hover:-translate-y-1">Contact</a>
+    <a href="cart.html" class="px-2 transition duration-300 ease-in-out hover:text-yellow-300 hover:-translate-y-1">🛒 Cart</a>
+    <a href="login.html" id="loginLink" class="px-2 transition duration-300 ease-in-out hover:text-yellow-300 hover:-translate-y-1">Login</a>
+    <button id="logoutBtn" style="display:none;" class="px-2 transition duration-300 ease-in-out hover:text-yellow-300 hover:-translate-y-1">Logout</button>
+  </nav>
+  <!-- Mobile Hamburger -->
+    <button id="menuToggle" class="md:hidden text-2xl focus:outline-none">
+      ☰
+    </button>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden absolute top-full right-0 w-48 bg-green-700 shadow-lg rounded-b-lg md:hidden flex-col text-right p-4 space-y-2">
+      <a href="#shop" class="block transition duration-300 ease-in-out hover:text-yellow-300">Shop</a>
+      <a href="#about" class="block transition duration-300 ease-in-out hover:text-yellow-300">About</a>
+      <a href="#contact" class="block transition duration-300 ease-in-out hover:text-yellow-300">Contact</a>
+      <a href="cart.html" class="block transition duration-300 ease-in-out hover:text-yellow-300">🛒 Cart</a>
+      <a href="login.html" id="mobileLoginLink" class="block transition duration-300 ease-in-out hover:text-yellow-300">Login</a>
+      <button id="mobileLogoutBtn" style="display:none;" class="block text-left w-full transition duration-300 ease-in-out hover:text-yellow-300">Logout</button>
+    </div>
+  </header>
+
+
+<!-- Hero -->
+<!-- Hero -->
+<section id="home" class="relative w-full h-[70vh] md:h-screen">
+  <img src="hero.png" alt="A2K Organics Hero" class="w-full h-full object-cover">
+  
+  <!-- Overlay content -->
+  <div class="absolute inset-0 flex flex-col items-center justify-center text-center text-black bg-black/30 px-4 z-10">
+    <h1 class="text-3xl md:text-5xl font-bold drop-shadow-lg">Welcome to A2K Organics</h1>
+    <p class="mt-3 text-lg md:text-xl drop-shadow-md">Pure, Fresh & 100% Organic Products</p>
+    <a href="#shop" class="mt-6 bg-green-700 hover:bg-green-800 text-white px-8 py-3 rounded-2xl shadow-lg transition duration-300 transform hover:scale-105">🌱 Shop Now</a>
+  </div>
+</section>
+
+<!-- Tagline Marquee -->
+<div class="overflow-hidden bg-green-700 py-3">
+  <div class="whitespace-nowrap animate-marquee text-base md:text-lg font-semibold text-yellow-200">
+    🌱 100% Natural &nbsp; 🚚 Free Shipping &nbsp; ✅ Certified Organic &nbsp; 👩‍🌾 Direct from Farmers &nbsp; 🌍 Eco-Friendly &nbsp;
+  </div>
+</div>
+
+
+
+<style>
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+  .animate-marquee {
+    display: inline-block;
+    min-width: 100%;
+    animation: marquee 20s linear infinite;
+  }
+</style>
+
+
+<!-- Shop Section -->
+
+<section id="shop" 
+  class="p-8 bg-[url('2.png')] bg-cover bg-center bg-no-repeat">
+  
+  <h2 class="text-3xl font-semibold mb-6 text-white drop-shadow-md">Our Products</h2>
+  
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+    <!-- Herbal Tea -->
+    <div class="bg-white p-4 rounded-lg shadow-md">
+      <img src="https://via.placeholder.com/200" alt="Herbal Tea" class="rounded-lg mb-4">
+      <h3 class="text-xl font-bold">Herbal Tea</h3>
+      <p class="text-gray-600">Boost immunity naturally</p>
+      <p class="text-green-700 font-semibold mt-2">₹250</p>
+      <button class="mt-3 bg-green-700 text-white px-4 py-2 rounded-lg w-full add-to-cart" data-product="Herbal Tea">Add to Cart</button>
+    </div>
+
+    <!-- Kodo Millet -->
+    <div class="bg-white p-4 rounded-lg shadow-md">
+      <img src="https://via.placeholder.com/200" alt="Kodo Millet" class="rounded-lg mb-4">
+      <h3 class="text-xl font-bold">Kodo Millet</h3>
+      <p class="text-gray-600">Nutritious and wholesome</p>
+      <p class="text-green-700 font-semibold mt-2">₹110</p>
+      <button class="mt-3 bg-green-700 text-white px-4 py-2 rounded-lg w-full add-to-cart" data-product="Kodo Millet">Add to Cart</button>
+    </div>
+
+    <!-- Quinoa Millet -->
+    <div class="bg-white p-4 rounded-lg shadow-md">
+      <img src="https://via.placeholder.com/200" alt="Quinoa Millet" class="rounded-lg mb-4">
+      <h3 class="text-xl font-bold">Quinoa Millet</h3>
+      <p class="text-gray-600">Rich in protein and fiber</p>
+      <p class="text-green-700 font-semibold mt-2">₹150</p>
+      <button class="mt-3 bg-green-700 text-white px-4 py-2 rounded-lg w-full add-to-cart" data-product="Quinoa Millet">Add to Cart</button>
+    </div>
+
+    <!-- Karuppu Kavuni -->
+    <div class="bg-white p-4 rounded-lg shadow-md">
+      <img src="https://via.placeholder.com/200" alt="Karuppu Kavuni" class="rounded-lg mb-4">
+      <h3 class="text-xl font-bold">Karuppu Kavuni</h3>
+      <p class="text-gray-600">Traditional black rice for strength</p>
+      <p class="text-green-700 font-semibold mt-2">₹200</p>
+      <button class="mt-3 bg-green-700 text-white px-4 py-2 rounded-lg w-full add-to-cart" data-product="Karuppu Kavuni">Add to Cart</button>
+    </div>
+
+    <!-- Super Health Mix -->
+    <div class="bg-white p-4 rounded-lg shadow-md">
+      <img src="https://via.placeholder.com/200" alt="Super Health Mix" class="rounded-lg mb-4">
+      <h3 class="text-xl font-bold">Super Health Mix</h3>
+      <p class="text-gray-600">Complete nutrition for daily wellness</p>
+      <p class="text-green-700 font-semibold mt-2">₹300</p>
+      <button class="mt-3 bg-green-700 text-white px-4 py-2 rounded-lg w-full add-to-cart" data-product="Super Health Mix">Add to Cart</button>
+    </div>
+
+    <!-- Purple Hair Oil -->
+    <div class="bg-white p-4 rounded-lg shadow-md">
+      <img src="https://via.placeholder.com/200" alt="Purple Hair Oil" class="rounded-lg mb-4">
+      <h3 class="text-xl font-bold">Purple Hair Oil</h3>
+      <p class="text-gray-600">Natural care for strong, shiny hair</p>
+      <p class="text-green-700 font-semibold mt-2">₹180</p>
+      <button class="mt-3 bg-green-700 text-white px-4 py-2 rounded-lg w-full add-to-cart" data-product="Purple Hair Oil">Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="px-8 py-16 bg-green-100">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+    
+    <!-- Text Content -->
+    <div>
+      <h2 class="text-4xl font-bold mb-6 text-green-800">Know who we are...</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-4">
+        At <span class="font-semibold">A2K Organics</span>, we bring you pure, natural, and eco-friendly herbal products made with love and care. 
+      </p>
+      <p class="text-lg text-gray-700 leading-relaxed mb-4">
+        Partnering with farmers who grow herbs the natural way, we ensure every product is fresh, authentic, and full of nature’s goodness.
+      </p>
+      <p class="text-2xl font-semibold text-green-800 mt-6">
+        Healthier You. Greener Planet. Naturally.
+      </p>
+    </div>
+
+    <!-- Image -->
+    <div class="flex justify-center">
+      <img src="about.png"
+           alt="Herbal products" 
+           class="rounded-2xl shadow-lg object-cover w-full h-full max-h-[400px]">
+    </div>
+    
+  </div>
+</section>
+
+
+
+<!-- Contact -->
+<section id="contact" class="p-8 bg-gradient-to-r from-yellow-100 via-green-50 to-green-100 rounded-2xl shadow-lg">
+  <h2 class="text-3xl font-semibold mb-4">Contact us for bulk purchase</h2>
+  <form id="contactForm" action="https://formspree.io/f/mpwledjj" method="POST" class="grid gap-4 max-w-md">
+    <input type="text" name="name" placeholder="Your Name" class="p-2 border rounded" required>
+    <input type="email" name="email" placeholder="Your Email" class="p-2 border rounded" required>
+    <textarea name="message" placeholder="Message" class="p-2 border rounded" required></textarea>
+    <input type="hidden" name="_subject" value="New Bulk Contact - a2korganics">
+    <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800 transition">Send</button>
+  </form>
+  <p id="successMessage" class="text-green-700 mt-4 hidden">✅ Thank you! Your message has been sent successfully.</p>
+</section>
+
+<!-- Footer -->
+<footer class="bg-green-700 text-white text-center p-6 md:p-8">
+  <!-- Copyright -->
+  <p class="text-sm md:text-base">&copy; 2025 <span class="font-semibold">a2korganics</span>. All rights reserved.</p>
+
+  <!-- Social Media Icons -->
+  <div class="social-icons flex justify-center space-x-6 md:space-x-8 mt-4">
+    <a href="https://www.instagram.com/a2k__organics?igsh=a3RobXRqd3A5d3pq" target="_blank" aria-label="Instagram">
+      <img src="instagram.png" alt="Instagram" class="w-8 h-8 hover:scale-110 transition-transform duration-300">
+    </a>
+    <a href="https://www.facebook.com/share/19zjvDgthQ/" target="_blank" aria-label="Facebook">
+      <img src="facebook.png" alt="Facebook" class="w-8 h-8 hover:scale-110 transition-transform duration-300">
+    </a>
+    <a href="https://www.youtube.com/@yourchannel" target="_blank" aria-label="YouTube">
+      <img src="youtube.png" alt="YouTube" class="w-8 h-8 hover:scale-110 transition-transform duration-300">
+    </a>
+  </div>
+
+  <!-- Contact Info -->
+  <div class="contact-info mt-4 space-y-2 text-sm md:text-base">
+    <p>
+      Contact us: 
+      <a href="mailto:support@a2korganics.in" class="underline hover:text-yellow-300">support@a2korganics.in</a>
+    </p>
+    <p>
+      Call us: 
+      <a href="tel:+919751108254" class="underline hover:text-yellow-300">+91 9751108254</a>
+    </p>
+  </div>
+</footer>
+
+
+<!-- Scripts -->
+<script>
+  const form = document.getElementById("contactForm");
+  const successMessage = document.getElementById("successMessage");
+
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const formData = new FormData(form);
+    const response = await fetch(form.action, {
+      method: form.method,
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+    if (response.ok) {
+      form.reset();
+      successMessage.classList.remove("hidden");
+    } else {
+      alert("Oops! Something went wrong. Please try again.");
+    }
+  });
+
+  const loginLink = document.getElementById("loginLink");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  function isLoggedIn() {
+    return localStorage.getItem("loggedIn") === "true";
+  }
+  function updateAuthUI() {
+    if (isLoggedIn()) {
+      loginLink.style.display = "none";
+      logoutBtn.style.display = "inline-block";
+    } else {
+      loginLink.style.display = "inline-block";
+      logoutBtn.style.display = "none";
+    }
+  }
+  logoutBtn.addEventListener("click", () => {
+    localStorage.removeItem("loggedIn");
+    updateAuthUI();
+    window.location.href = "index.html";
+  });
+  updateAuthUI();
+
+  function getCart() {
+    return JSON.parse(localStorage.getItem("cart") || "[]");
+  }
+  function saveCart(cart) {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }
+  function addToCart(productName) {
+    let cart = getCart();
+    cart.push(productName);
+    saveCart(cart);
+    alert(productName + " added to cart!");
+  }
+
+  document.querySelectorAll(".add-to-cart").forEach(button => {
+    button.addEventListener("click", () => {
+      const productName = button.dataset.product;
+      if (!isLoggedIn()) {
+        localStorage.setItem("pendingProduct", productName);
+        window.location.href = "login.html";
+      } else {
+        addToCart(productName);
+      }
+    });
+  });
+
+  if (isLoggedIn()) {
+    const pending = localStorage.getItem("pendingProduct");
+    if (pending) {
+      addToCart(pending);
+      localStorage.removeItem("pendingProduct");
+    }
+  }
+</script>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/919751108254" target="_blank"
+   class="fixed bottom-5 right-5 bg-green-600 hover:bg-green-700 text-white p-4 rounded-full shadow-lg transition duration-300">
+   <i class="fab fa-whatsapp text-3xl"></i>
+</a>
+<script src="//code.tidio.co/rfddyozllk2mr0qccshcrk3em9bzcwtj.js" async></script>
+</body>
+</html>
